@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RouteCraft prototype for a browser-based logistics planning game.">
+  <title>RouteCraft | Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="lehigh-university">
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="page-backdrop__grid"></div>
+    <div class="page-backdrop__glow page-backdrop__glow--one"></div>
+    <div class="page-backdrop__glow page-backdrop__glow--two"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header panel">
+      <div class="site-header__brand">
+        <div class="site-brand">
+          <h1>RouteCraft</h1>
+        </div>
+      </div>
+
+      <div class="header-current" aria-live="polite">
+        <span class="header-current__label" id="headerCurrentPage">Home</span>
+        <span class="header-current__subpage" id="headerCurrentSubpage" hidden></span>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary">
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="landing"
+          data-nav-screen="landing"
+          data-nav-section="Home"
+        >
+          Home
+        </button>
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="levels"
+          data-nav-screen="levels"
+          data-nav-section="Levels"
+          data-toast="Opening level select."
+        >
+          Levels
+        </button>
+        <button
+          class="button button--ghost button--small"
+          type="button"
+          data-screen-target="about"
+          data-nav-screen="about"
+          data-nav-section="About"
+        >
+          About
+        </button>
+      </nav>
+    </header>
+
+    <main class="screen-stack">
+      <!-- Landing screen -->
+      <section class="screen screen--active" id="landing" data-screen-title="Home" data-top-section="Home">
+        <div class="hero panel">
+          <div class="hero__copy">
+            <h2>Efficiency wins<br>Plan accordingly</h2>
+            <p class="hero__lede">
+              RouteCraft turns a vehicle routing problem into a readable planning game: choose the right fleet,
+              build clean depot-to-depot trips, clear demand from the road network, and beat the benchmark.
+            </p>
+
+            <section class="play-demo panel" aria-label="How to play RouteCraft">
+              <div class="play-demo__copy">
+                <p class="eyebrow">Gameplay Loop</p>
+                <h3>A strong plan reuses the same bus before adding to the fleet</h3>
+              </div>
+
+              <div class="play-demo__rail" aria-hidden="true">
+                <span class="play-demo__line"></span>
+                <div class="play-demo__bus">
+                  <span class="play-demo__window"></span>
+                  <span class="play-demo__decal">
+                    <span class="play-demo__decal-top">PACKARD EXPRESS</span>
+                  </span>
+                </div>
+
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Choose a bus</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Build a route</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Pick up riders</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Return to LMSA</strong>
+                </article>
+                <article class="play-step">
+                  <span class="play-step__dot"></span>
+                  <strong>Run another trip</strong>
+                </article>
+              </div>
+
+              <div class="play-demo__actions">
+                <button
+                  class="button button--ghost"
+                  type="button"
+                  data-screen-target="howto"
+                >
+                  Open Full How To Play
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="hero__visual panel panel--dark">
+            <div class="hero__visual-top">
+              <p class="eyebrow eyebrow--accent">Try It Out!</p>
+              <h3 id="featuredLevelTitle">Level 1 - Foundry Morning</h3>
+              <p class="hero__visual-copy" id="featuredLevelDescription">
+                A compact opening network built to teach the core loop: one depot, short roads, visible demand,
+                and a benchmark that rewards bus reuse instead of overbuying.
+              </p>
+            </div>
+
+            <div class="hero-metrics">
+              <article class="metric-block">
+                <span>Budget Target</span>
+                <strong id="featuredBudget">$4,800</strong>
+              </article>
+              <article class="metric-block">
+                <span>Difficulty</span>
+                <strong id="featuredDifficulty">Easy</strong>
+              </article>
+              <article class="metric-block">
+                <span>Demand</span>
+                <strong id="featuredDemand">42 riders</strong>
+              </article>
+              <article class="metric-block">
+                <span>Route Limit</span>
+                <strong id="featuredRouteLimit">60 min</strong>
+              </article>
+            </div>
+
+            <ul class="featured-list" id="featuredRuleList">
+              <li>Employees wait along roads, not at intersections.</li>
+              <li>Every route must start and end at LMSA.</li>
+              <li>Cheaper complete plans score better than bloated ones.</li>
+            </ul>
+
+            <div class="hero__visual-actions">
+              <button
+                class="button button--primary"
+                id="launchLevelOneButton"
+                type="button"
+                data-launch-level="Level 1 - Foundry Morning"
+              >
+                Launch Level 1
+              </button>
+              <button
+                class="button button--ghost"
+                type="button"
+                data-screen-target="levels"
+                data-toast="Opening level select."
+              >
+                Browse All Levels
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- How to play -->
+      <section class="screen" id="howto" data-screen-title="How To Play" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Player Guide</p>
+            <h2>How To Play RouteCraft</h2>
+            <p>
+              RouteCraft is a planning puzzle. You are not reacting in real time. You are building a complete,
+              efficient system: buy buses, design routes, return to LMSA, and keep total cost low.
+            </p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="landing">Back Home</button>
+        </div>
+
+        <div class="guide-layout">
+          <section class="panel guide-main">
+            <article class="guide-step">
+              <span class="guide-step__number">1</span>
+              <div>
+                <h3>Choose a level</h3>
+                <p>
+                  Every level has a fixed road network, employee demand placed along roads, and a benchmark budget.
+                  Start with a smaller scenario, then move to tougher maps as you get comfortable.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">2</span>
+              <div>
+                <h3>Buy buses</h3>
+                <p>
+                  Use the shop to build your fleet. Smaller buses are cheaper. Larger buses carry more people.
+                  Your score depends on how well you balance purchase cost, route efficiency, and bus reuse.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">3</span>
+              <div>
+                <h3>Select one bus and build one route at a time</h3>
+                <p>
+                  Pick a bus from the lot, then click connected intersections to create a route. Routes must start
+                  at LMSA and return to LMSA. You cannot instantly reverse over the same road.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">4</span>
+              <div>
+                <h3>Collect employees along roads</h3>
+                <p>
+                  Employees are not standing at intersections. They are located along edges of the network. When
+                  your bus travels that road, it automatically stops to pick them up if it still has capacity.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">5</span>
+              <div>
+                <h3>Return to LMSA and send the bus again if needed</h3>
+                <p>
+                  Returning to LMSA unloads passengers and completes the route. The same bus can then be used on
+                  another route as long as it still fits inside the level's per-bus duty allotment.
+                </p>
+              </div>
+            </article>
+
+            <article class="guide-step">
+              <span class="guide-step__number">6</span>
+              <div>
+                <h3>Repeat until all demand is delivered</h3>
+                <p>
+                  Keep planning until every employee has been picked up and returned to LMSA. Then submit the full
+                  fleet solution and compare your cost against the optimal benchmark.
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <aside class="guide-side">
+            <section class="panel guide-card">
+              <p class="eyebrow">Keep In Mind</p>
+              <h3>Core Rules</h3>
+              <ul class="guide-list">
+                <li>Routes must start and end at LMSA.</li>
+                <li>Route time cannot exceed the route limit.</li>
+                <li>Bus capacity cannot be exceeded.</li>
+                <li>Each bus gets the level duty allotment across multiple trips.</li>
+                <li>Lower total cost means a better score.</li>
+              </ul>
+            </section>
+
+            <section class="panel guide-card">
+              <p class="eyebrow">Small Example</p>
+              <h3>One Bus, Two Trips</h3>
+              <p>
+                Suppose you buy one mid-size bus. On the first route, you send it from LMSA through two connected
+                roads and return with 21 riders. That clears one cluster of demand but leaves another untouched.
+              </p>
+              <p>
+                Instead of buying a second bus immediately, you can reuse the same bus: send it back out on a
+                second route, collect the remaining riders, and return again. If both trips stay inside the level
+                duty allotment for that bus, this can be cheaper than expanding the fleet.
+              </p>
+            </section>
+
+            <section class="panel guide-card">
+              <p class="eyebrow">Goal</p>
+              <h3>What Good Play Looks Like</h3>
+              <p>
+                Good solutions do not just finish the level. They finish it with clean route structure, useful bus
+                capacity, and minimal wasted travel.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Main menu -->
+      <section class="screen" id="menu" data-screen-title="Route Hub" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Operations Board</p>
+            <h2>Route Hub</h2>
+            <p>Use the prototype the way the full game is meant to feel: review scenarios, inspect the rules, and jump straight into a planning run.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="landing">Back to Title</button>
+        </div>
+
+        <div class="menu-grid">
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="levels"
+            data-toast="Opening level select."
+          >
+            <span class="menu-card__icon">01</span>
+            <h3>Quick Start</h3>
+            <p>Open the scenario library and launch directly into a road-demand planning problem.</p>
+          </button>
+
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="levels"
+            data-toast="Opening level select."
+          >
+            <span class="menu-card__icon">02</span>
+            <h3>Scenario Library</h3>
+            <p>Compare network size, budget pressure, duty limits, and demand patterns before you choose.</p>
+          </button>
+
+          <button class="menu-card panel" type="button" data-screen-target="settings">
+            <span class="menu-card__icon">03</span>
+            <h3>Settings</h3>
+            <p>Adjust presentation and route preview behavior for longer planning sessions.</p>
+          </button>
+
+          <button
+            class="menu-card panel"
+            type="button"
+            data-screen-target="about"
+            data-focus-panel="creditsCard"
+          >
+            <span class="menu-card__icon">04</span>
+            <h3>Design Notes</h3>
+            <p>Read what RouteCraft is trying to teach: constrained routing, fleet tradeoffs, and cost discipline.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Level selection -->
+      <section class="screen" id="levels" data-screen-title="Levels" data-top-section="Levels">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Scenario Library</p>
+            <h2>Level Select</h2>
+            <p>Every scenario uses a fixed road graph, employee demand placed along edges, a route limit, and a benchmark that rewards efficient fleet design.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="menu">Back</button>
+        </div>
+
+        <div class="level-grid" id="levelGrid"></div>
+      </section>
+
+      <!-- Game layout -->
+      <section class="screen" id="game" data-screen-title="Planning Console" data-top-section="Home">
+        <section class="panel top-bar" aria-label="Live game information">
+          <article class="stat-pill console-ref" data-ref="4">
+            <span>Selected Bus</span>
+            <strong id="statSelectedBus">Coach H01</strong>
+          </article>
+          <article class="stat-pill console-ref" data-ref="5">
+            <span>Route Time / Limit</span>
+            <strong id="statRouteTime">38 / 60 min</strong>
+          </article>
+          <article class="stat-pill console-ref" data-ref="6">
+            <span>Duty Time / Limit</span>
+            <strong id="statDutyTime">2.1 / 4.0 hrs</strong>
+          </article>
+          <article class="stat-pill console-ref" data-ref="7">
+            <span>Load / Capacity</span>
+            <strong id="statLoad">14 / 20</strong>
+          </article>
+          <article class="stat-pill console-ref" data-ref="8" data-console-ref-hidden="true" hidden>
+            <span>Remaining Demand</span>
+            <strong id="statRemainingDemand">18 riders</strong>
+          </article>
+          <article class="stat-pill console-ref" data-ref="9">
+            <span>Total Cost / Budget</span>
+            <strong id="statTotalCost">$3,920 / $4,800</strong>
+          </article>
+        </section>
+
+        <div class="game-layout">
+          <aside class="panel control-panel" data-console-ref-hidden="true">
+            <section class="panel-section">
+              <div class="section-heading">
+                <h3>Route Controls</h3>
+              </div>
+
+              <div class="control-list">
+                <button class="button button--secondary js-placeholder-action console-ref" data-ref="13" type="button" data-toast="Last route node removed.">
+                  Undo Last Node
+                </button>
+                <button class="button button--secondary js-placeholder-action console-ref" data-ref="14" type="button" data-toast="Current route cleared.">
+                  Clear Route
+                </button>
+                <button class="button button--secondary js-placeholder-action console-ref" data-ref="15" type="button" data-toast="Bus schedule cleared.">
+                  Clear Bus Schedule
+                </button>
+                <button class="button button--ghost js-placeholder-action console-ref" data-ref="16" type="button" data-toast="Level restarted with placeholder data.">
+                  Restart Level
+                </button>
+              </div>
+            </section>
+
+            <section class="panel-section">
+              <div class="button-column">
+                <button class="button button--primary button--wide console-ref" data-ref="41" id="dispatchRouteButton" type="button">Dispatch Route</button>
+                <button class="button button--secondary button--wide console-ref" data-ref="42" id="dispatchFleetButton" type="button">Dispatch Fleet</button>
+                <button class="button button--ghost button--wide console-ref" data-ref="43" id="submitSolutionButton" type="button">Submit Solution</button>
+              </div>
+            </section>
+          </aside>
+
+          <section class="panel map-panel">
+            <div class="map-panel__header">
+              <div>
+                <p class="eyebrow">Road Network</p>
+                <h3 id="mapPanelTitle">Foundry District Network</h3>
+              </div>
+            </div>
+
+            <div class="map-stage" aria-label="Route map area"></div>
+          </section>
+
+          <aside class="panel shop-panel">
+            <section class="panel-section">
+              <div class="section-heading">
+                <h3>Fleet Shop</h3>
+              </div>
+
+              <div class="shop-list shop-list--fleet">
+                <article class="shop-card shop-card--lift console-ref" data-ref="34">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <div class="shop-vehicle shop-vehicle--lift" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <div class="shop-card__identity">
+                      <div class="shop-card__name-row">
+                        <strong>Personal Lift</strong>
+                        <span class="pill shop-card__capacity">2 seats</span>
+                      </div>
+                    </div>
+                    <span class="shop-card__price">$180</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-console-ref-hidden="true"
+                    data-toast="Personal Lift added to the fleet."
+                  >
+                    Buy Personal Lift
+                  </button>
+                </article>
+
+                <article class="shop-card shop-card--shuttle console-ref" data-ref="35">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <div class="shop-vehicle shop-vehicle--shuttle" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <div class="shop-card__identity">
+                      <div class="shop-card__name-row">
+                        <strong>Mini Shuttle</strong>
+                        <span class="pill shop-card__capacity">6 seats</span>
+                      </div>
+                    </div>
+                    <span class="shop-card__price">$420</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-console-ref-hidden="true"
+                    data-toast="Mini Shuttle added to the fleet."
+                  >
+                    Buy Mini Shuttle
+                  </button>
+                </article>
+
+                <article class="shop-card shop-card--coach console-ref" data-ref="36">
+                  <div class="shop-card__visual" data-console-ref-hidden="true">
+                    <div class="shop-vehicle shop-vehicle--coach" aria-hidden="true">
+                      <span class="shop-vehicle__window"></span>
+                      <span class="shop-vehicle__mark"></span>
+                    </div>
+                  </div>
+                  <div class="shop-card__title">
+                    <div class="shop-card__identity">
+                      <div class="shop-card__name-row">
+                        <strong>Coach</strong>
+                        <span class="pill shop-card__capacity">20 seats</span>
+                      </div>
+                    </div>
+                    <span class="shop-card__price">$1,000</span>
+                  </div>
+                  <button
+                    class="button button--primary button--wide js-placeholder-action"
+                    type="button"
+                    data-console-ref-hidden="true"
+                    data-toast="Coach added to the fleet."
+                  >
+                    Buy Coach
+                  </button>
+                </article>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="screen" id="results" data-screen-title="Results" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Benchmark Comparison</p>
+            <h2>Level Results</h2>
+            <p id="resultsSubtitle">Level 1 - Foundry Morning | Cost, benchmark, and star summary</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="levels">Return to Level Select</button>
+        </div>
+
+        <div class="results-layout">
+          <div class="results-grid">
+            <article class="panel result-card">
+              <span>Player Cost</span>
+              <strong id="resultPlayerCost">$4,850</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Optimal Cost</span>
+              <strong id="resultOptimalCost">$4,420</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Gap %</span>
+              <strong id="resultGap">9.7%</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Budget Benchmark</span>
+              <strong id="resultBudget">$4,800</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Fleet Used</span>
+              <strong id="resultFleet">2 buses</strong>
+            </article>
+            <article class="panel result-card">
+              <span>Stars Earned</span>
+              <strong id="resultStars">&#9733;&#9733;&#9734;</strong>
+            </article>
+          </div>
+
+          <div class="results-side">
+            <aside class="panel results-summary">
+              <h3>What This Result Means</h3>
+              <p id="resultsSummaryText">
+                You cleared all demand and stayed fairly close to the benchmark, but one extra purchase kept the
+                solution from matching the cheapest known plan.
+              </p>
+              <ul class="objective-list" id="resultsHighlights">
+                <li>All riders delivered back to LMSA.</li>
+                <li>4 routes dispatched across 2 buses.</li>
+                <li>Cost mostly driven by one additional cleanup trip.</li>
+              </ul>
+            </aside>
+
+            <aside class="panel results-summary">
+              <h3>Playback Actions</h3>
+              <p>
+                This area is ready for route replay, benchmark overlays, and side-by-side comparison against the
+                optimal solution once the solver connection is added.
+              </p>
+
+              <div class="button-column">
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Replay placeholder only.">
+                  Replay Your Solution
+                </button>
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Optimal solution view is not connected yet.">
+                  View Optimal Solution
+                </button>
+                <button class="button button--secondary js-placeholder-action" type="button" data-toast="Route detail view is a placeholder.">
+                  Show Route Details
+                </button>
+                <button class="button button--primary" id="retryLevelButton" type="button">Retry from Start</button>
+                <button class="button button--ghost" type="button" data-screen-target="levels">Return to Level Select</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="screen" id="settings" data-screen-title="Settings" data-top-section="Home">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Preferences</p>
+            <h2>Settings</h2>
+            <p>These controls tune how the prototype feels during planning sessions. The Lehigh University theme is the fixed visual style for this build.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="menu">Back</button>
+        </div>
+
+        <div class="settings-layout">
+          <form class="panel settings-form" id="settingsForm">
+            <div class="field-group">
+              <label for="animationSpeed">Animation Speed</label>
+              <select id="animationSpeed" name="animationSpeed">
+                <option>Slow</option>
+                <option selected>Normal</option>
+                <option>Fast</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label>Visual Theme</label>
+              <div class="settings-static">Lehigh University</div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="setting-toggle">
+                <span class="setting-toggle__copy">
+                  <span>Sound Effects</span>
+                  <small>Play interface feedback cues during planning actions.</small>
+                </span>
+                <input type="checkbox" name="soundEffects" checked>
+                <span class="switch"></span>
+              </label>
+
+              <label class="setting-toggle">
+                <span class="setting-toggle__copy">
+                  <span>Show Route Preview</span>
+                  <small>Display draft route visuals while building a solution.</small>
+                </span>
+                <input type="checkbox" name="routePreview" checked>
+                <span class="switch"></span>
+              </label>
+            </div>
+
+            <div class="settings-actions">
+              <button class="button button--primary" type="submit">Save Settings</button>
+              <button class="button button--ghost" id="resetSettingsButton" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside class="panel settings-note">
+            <p class="eyebrow">Planning Comfort</p>
+            <h3>Future Integration Space</h3>
+            <p>
+              Future versions can add benchmark overlays, route-density controls, accessibility adjustments, and
+              replay speed tuning for longer optimization sessions.
+            </p>
+            <p>
+              The goal is to keep RouteCraft readable while the route-building and scoring systems grow more
+              detailed.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About / credits -->
+      <section class="screen" id="about" data-screen-title="About" data-top-section="About">
+        <div class="screen-header">
+          <div>
+            <p class="eyebrow">Project Overview</p>
+            <h2>About RouteCraft</h2>
+            <p>RouteCraft is a human-playable fleet optimization game about moving employees back to LMSA with clean, efficient routing.</p>
+          </div>
+
+          <button class="button button--ghost" type="button" data-screen-target="landing">Back to Title</button>
+        </div>
+
+        <div class="info-grid">
+          <article class="panel info-card" id="aboutCard">
+            <h3>What The Player Does</h3>
+            <p>
+              RouteCraft is built around Logistical Models for Scheduling Architects (LMSA). Players buy buses,
+              assign routes on a fixed road graph, collect employees waiting along roads, and return everyone to
+              the depot while minimizing total cost.
+            </p>
+          </article>
+
+          <article class="panel info-card" id="howItWorksCard">
+            <h3>Why The Rules Exist</h3>
+            <p>
+              Capacity limits force batching decisions. Route and duty limits stop unrealistic loops. The no
+              immediate U-turn rule prevents degenerate paths. Service time makes pickups meaningful instead of
+              free.
+            </p>
+          </article>
+
+          <article class="panel info-card" id="creditsCard">
+            <h3>Design Intent</h3>
+            <p>
+              The game is meant to feel like solving a deterministic routing puzzle, not reacting in chaos. Good
+              play comes from structure, reuse, and seeing the tradeoff between larger buses, shorter routes, and
+              lower total cost.
+            </p>
+          </article>
+
+          <article class="panel info-card" id="creditsCardSecondary">
+            <h3>Prototype Scope</h3>
+            <p>
+              This build focuses on interface structure, navigation, and placeholder scenario data so the future
+              routing engine, dispatch simulation, and benchmark comparison can slot cleanly into place.
+            </p>
+          </article>
+        </div>
+
+        <div class="button-row info-actions">
+          <button class="button button--secondary" type="button" data-screen-target="menu">Open Main Menu</button>
+          <button class="button button--ghost" type="button" data-screen-target="landing">Back to Title</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
